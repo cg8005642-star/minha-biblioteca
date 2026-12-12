@@ -39,9 +39,11 @@ article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
 </style>
 </head>
 <body>
-<div class="main" id="app"></div>
+<div class="main" id="app"><p style="padding:20px">Carregando…</p></div>
 <div class="toast" id="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
+<script>window.onerror=function(m){var a=document.getElementById("app");if(a)a.innerHTML='<p style="padding:20px">Erro: '+String(m).replace(/</g,"&lt;")+"</p>"};window.addEventListener("unhandledrejection",function(e){window.onerror(e.reason&&e.reason.message||e.reason)})</script>
 <script>
 // ===== COLE AQUI os dados do seu Supabase (Project Settings > API) =====
 const CFG={url:"https://smvtzjiiipudfznvjyzj.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtdnR6amlpaXB1ZGZ6bnZqeXpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMDE2NTYsImV4cCI6MjExMjU3NzY1Nn0.3c3yVSV9skvlAly_4HjA87rEVqToWHkNamMVyPSS-zk",nome:"Minha Biblioteca"};
@@ -57,7 +59,7 @@ let U=null,CR=0,AU=false,V={t:"home"},UNL=new Set();
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const cover=b=>{const h=hue(b.title);const bg=b.cover?`url('${esc(b.cover).replace(/'/g,"%27")}') center/cover`:`linear-gradient(160deg,hsl(${h} 45% 35%),hsl(${(h+40)%360} 50% 12%))`;return `<div class="cover" style="background:${bg}">${b.cover?"":esc(b.title)}</div>`};
 const item=b=>`<button class="item" data-a="book:${b.id}">${cover(b)}<div><strong>${esc(b.title)}</strong><div class="genre">${esc(b.genre)}${b.done?" · Completa":""}</div><div class="mute">${esc(b.blurb)}</div><div class="tag">${b.free} cap. grátis</div></div></button>`;
-const top=()=>`<div class="hd"><button class="logo" data-a="home">📚 ${esc(CFG.nome)}</button><span class="sp"></span>${AU?`<button class="pill" data-a="author">✍️ Autora</button>`:""}${U?`<button class="pill" data-a="wallet">🪙 ${CR}</button>`:`<button class="pill" data-a="login">Entrar</button>`}</div>`;
+const barra=()=>`<div class="hd"><button class="logo" data-a="home">📚 ${esc(CFG.nome)}</button><span class="sp"></span>${AU?`<button class="pill" data-a="author">✍️ Autora</button>`:""}${U?`<button class="pill" data-a="wallet">🪙 ${CR}</button>`:`<button class="pill" data-a="login">Entrar</button>`}</div>`;
 const isOpen=(b,c)=>c.n<=b.free||UNL.has(c.id)||AU;
 
 async function refresh(){
@@ -128,7 +130,7 @@ const VIEWS={
 };
 
 async function render(){
-  $("app").innerHTML=top()+'<div id="v"><p class="mute pad">Carregando…</p></div>';
+  $("app").innerHTML=barra()+'<div id="v"><p class="mute pad">Carregando…</p></div>';
   try{$("v").innerHTML=await VIEWS[V.t]()}catch(e){$("v").innerHTML='<p class="pad">Algo deu errado. Confira se os dados do Supabase estão certos no index.html.</p>'}
   scrollTo(0,0);
 }

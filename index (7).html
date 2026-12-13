@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Minha Biblioteca | Livros de fantasia e romance para ler online</title>
+<meta name="description" content="Biblioteca online da autora Cecília Gomes: leia livros de fantasia e romance por capítulos, com os primeiros capítulos grátis. Comece por O Último Sopro dos Deuses.">
+<meta name="keywords" content="livros online, ler online, fantasia, romance, capítulos grátis, O Último Sopro dos Deuses, Cecília Gomes, webnovel, leitura">
+<meta name="author" content="Cecília Gomes">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Minha Biblioteca">
+<meta property="og:title" content="Minha Biblioteca | Livros de fantasia e romance para ler online">
+<meta property="og:description" content="Leia os primeiros capítulos grátis. Fantasia e romance da autora Cecília Gomes, como O Último Sopro dos Deuses.">
+<meta name="theme-color" content="#FFD84A">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,700&display=swap">
+<style>
+:root{--bg:#F3F4F7;--card:#fff;--ink:#1B1F2A;--mute:#6A7385;--line:#E2E5EC;--hd:#FFD84A;--hdink:#2B2400;--acc:#F2790F;--accink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#101319;--card:#1A1F29;--ink:#EEF1F6;--mute:#98A1B3;--line:#2B3240;--hd:#3A3012;--hdink:#FFE79A;--acc:#FF9A3D;--accink:#1B1200}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;padding-bottom:calc(30px + env(safe-area-inset-bottom,0px))}
+button{font:inherit;cursor:pointer;border:0;color:inherit;background:none;padding:0;text-align:left}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.main{max-width:640px;margin:0 auto}
+.hd{background:var(--hd);color:var(--hdink);padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;position:sticky;top:0;z-index:5;display:flex;gap:8px;align-items:center}
+.logo{font:700 1.1rem Literata,Georgia,serif}.sp{flex:1}
+.pill{border-radius:999px;background:var(--acc);color:var(--accink);padding:8px 14px;font-weight:700;font-size:.9rem;white-space:nowrap}
+.sec{background:var(--card);border-radius:14px;margin:12px;padding:14px}
+.sec h2{font-size:1.1rem;margin:0 0 12px}
+.mute{color:var(--mute);font-size:.9rem}.pad{padding:20px}
+.genre{color:var(--acc);font-weight:600;font-size:.88rem}
+.cover{border-radius:8px;display:flex;align-items:flex-end;padding:8px;color:#fff;font:700 .78rem/1.15 Literata,Georgia,serif;aspect-ratio:3/4;width:100%;text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.item{display:flex;gap:12px;width:100%;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .cover{width:72px;flex:0 0 72px}
+.row{display:flex;justify-content:space-between;gap:10px;width:100%;padding:13px 0;border-bottom:1px solid var(--line)}
+.tag{font-weight:700;font-size:.82rem;color:var(--acc)}.tag.lock{color:var(--mute)}
+.btn{display:block;width:100%;background:var(--acc);color:var(--accink);border-radius:10px;padding:12px 18px;font-weight:700;text-align:center;margin-top:10px}
+.btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
+input,textarea,select{width:100%;font:inherit;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-top:8px}
+textarea{min-height:200px}
+label{display:block;margin-top:10px;font-weight:600;font-size:.9rem}
+article{font:18px/1.8 Literata,Georgia,serif;padding:0 18px;max-width:60ch;margin:0 auto}
+article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.legal h3{font-size:1rem;margin:18px 0 6px}.legal p,.legal li{font-size:.95rem;line-height:1.55}.legal ul{padding-left:20px}.lnk{text-decoration:underline;color:var(--acc);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:6px}.gc{display:block;padding:0;border-radius:8px;box-shadow:0 3px 12px rgba(0,0,0,.28)}.gc .cover{width:100%}
+.pack{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;gap:10px}
+.pack .btn{width:auto;margin:0}
+.big{font:700 2rem Literata,Georgia,serif}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;display:none;z-index:20;max-width:90%}
+</style>
+</head>
+<body>
+<div class="main" id="app"><p style="padding:20px">Carregando…</p></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"><\/script>')</script>
+<script>window.onerror=function(m){var a=document.getElementById("app");if(a)a.innerHTML='<p style="padding:20px">Erro: '+String(m).replace(/</g,"&lt;")+"</p>"};window.addEventListener("unhandledrejection",function(e){window.onerror(e.reason&&e.reason.message||e.reason)})</script>
+<script>
+// ===== COLE AQUI os dados do seu Supabase (Project Settings > API) =====
+const CFG={url:"https://smvtzjiiipudfznvjyzj.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InNtdnR6amlpaXB1ZGZ6bnZqeXpqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwMDE2NTYsImV4cCI6MjExMjU3NzY1Nn0.3c3yVSV9skvlAly_4HjA87rEVqToWHkNamMVyPSS-zk",nome:"Minha Biblioteca"};
+
+const sb=supabase.createClient(CFG.url,CFG.key);
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const fmtP=p=>p.trim()==="---"?"<hr>":"<p>"+esc(p).replace(/\*(\S(?:[^*]*\S)?)\*/g,"<em>$1</em>")+"</p>";
+const brl=n=>Number(n).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const toast=m=>{const t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",7000)};
+let U=null,CR=0,AU=false,V={t:"home"},UNL=new Set();
+
+const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const cover=b=>{const h=hue(b.title);const bg=b.cover?`url('${esc(b.cover).replace(/'/g,"%27")}') center/cover`:`linear-gradient(160deg,hsl(${h} 45% 35%),hsl(${(h+40)%360} 50% 12%))`;return `<div class="cover" style="background:${bg}">${b.cover?"":esc(b.title)}</div>`};
+const item=b=>`<button class="item" data-a="book:${b.id}">${cover(b)}<div><strong>${esc(b.title)}</strong><div class="genre">${esc(b.genre)}${b.done?" · Completa":""}</div><div class="mute">${esc(b.blurb)}</div><div class="tag">${b.free} cap. grátis</div></div></button>`;
+const barra=()=>`<div class="hd"><button class="logo" data-a="home">📚 ${esc(CFG.nome)}</button><span class="sp"></span>${AU?`<button class="pill" data-a="author">✍️ Autora</button>`:""}${U?`<button class="pill" data-a="wallet">🪙 ${CR}</button>`:`<button class="pill" data-a="login">Entrar</button>`}</div>`;
+const isOpen=(b,c)=>c.n<=b.free||UNL.has(c.id)||AU;
+
+async function refresh(){
+  try{
+    const {data:{session}}=await sb.auth.getSession();
+    U=session?.user||null;CR=0;AU=false;UNL=new Set();
+    if(U){
+      const {data:p}=await sb.from("profiles").select("credits").maybeSingle();CR=p?.credits??0;
+      const {data:a}=await sb.rpc("is_author");AU=!!a;
+      const {data:u}=await sb.from("unlocks").select("chapter_id");UNL=new Set((u||[]).map(x=>x.chapter_id));
+    }
+  }catch(e){}
+  render();
+}
+async function ctx(bid){
+  const {data:b}=await sb.from("books").select("*").eq("id",bid).single();
+  const {data:chs}=await sb.from("chapters").select("id,n,title").eq("book_id",bid).order("n");
+  return {b,chs:chs||[]};
+}
+const loginView=()=>`<div class="sec"><h2>Entrar ou criar conta</h2><label>E-mail<input id="em" type="email" autocomplete="email"></label><label>Senha (mínimo 6 caracteres)<input id="pw" type="password" autocomplete="current-password"></label><button class="btn" data-a="signin">Entrar</button><button class="btn ghost" data-a="signup">Criar conta (ganhe 3 créditos)</button><p class="mute" style="margin-top:14px">Ao criar uma conta, você concorda com os <button class="lnk" data-a="termos">Termos de uso</button> e a <button class="lnk" data-a="privacidade">Política de privacidade</button>.</p></div>`;
+
+const TERMOS=`<div class="sec legal"><h2>Termos de uso</h2><p class="mute">Última atualização: 12 de dezembro de 2026</p>
+<h3>1. Quem somos</h3><p>Este site é uma biblioteca digital de livros escritos por Cecília Gomes (a "Autora"), que lê e vende acesso por capítulos. Contato: minhabiblioteca800@gmail.com.</p>
+<h3>2. Aceitação</h3><p>Ao criar uma conta ou usar o site, você concorda com estes Termos e com a Política de privacidade. Se não concordar, não use o site.</p>
+<h3>3. Quem pode usar</h3><p>O site é destinado a maiores de 18 anos. Menores de 18 anos só devem usar o site com autorização e acompanhamento dos responsáveis. Algumas obras podem tratar de temas adultos.</p>
+<h3>4. Sua conta</h3><p>Você cria a conta com e-mail e senha e é responsável por manter a senha em segredo e pelo que acontece na conta. Informe dados verdadeiros. A conta é pessoal e não pode ser vendida ou transferida.</p>
+<h3>5. Leitura e créditos</h3>
+<ul><li>Os primeiros capítulos de cada livro são gratuitos, na quantidade definida pela Autora em cada obra.</li>
+<li>Os demais capítulos são desbloqueados com créditos. O custo em créditos de cada capítulo aparece no site e pode ser alterado pela Autora, sem afetar capítulos que você já desbloqueou.</li>
+<li>Créditos são comprados no site e usados somente dentro dele. Eles não são dinheiro, não rendem juros, não podem ser transferidos para outra conta nem trocados por valor em dinheiro, exceto nos casos de reembolso previstos abaixo.</li>
+<li>Os créditos ficam disponíveis na sua conta enquanto ela estiver ativa.</li>
+<li>Ao desbloquear um capítulo, você mantém o acesso a ele na sua conta enquanto o site estiver no ar. Se o site for encerrado, a Autora avisará por e-mail com antecedência razoável.</li>
+<li>Pode haver créditos de boas-vindas ou promoções. Contas criadas para abusar dessas ofertas, como várias contas da mesma pessoa, poderão ser suspensas ou ter os créditos cancelados.</li></ul>
+<h3>6. Pagamentos</h3><p>Os pagamentos são processados pelo Mercado Pago, por Pix ou cartão, conforme as opções que ele oferecer. O site não recebe nem guarda os dados do seu cartão. Os valores dos pacotes são mostrados em reais antes da compra. Os créditos são adicionados após a confirmação do pagamento, o que no Pix e em outros meios pode levar alguns minutos.</p>
+<h3>7. Cancelamento e reembolso</h3>
+<ul><li>Você pode pedir o reembolso de uma compra de créditos em até 7 dias corridos após a compra, desde que os créditos daquela compra não tenham sido usados. Para pedir, escreva para minhabiblioteca800@gmail.com informando o e-mail da sua conta.</li>
+<li>Créditos já usados para desbloquear capítulos não são reembolsáveis, porque o conteúdo digital é liberado na hora.</li>
+<li>Se você pagou e os créditos não chegaram, escreva para minhabiblioteca800@gmail.com que a Autora corrige o problema ou devolve o valor.</li>
+<li>Isso não limita os direitos que o Código de Defesa do Consumidor garante a você.</li></ul>
+<h3>8. Direitos autorais</h3><p>Os textos, títulos, capas e demais conteúdos do site são protegidos pela Lei de Direitos Autorais (Lei nº 9.610/1998) e pertencem à Autora. A compra de créditos e o desbloqueio de capítulos dão a você apenas o direito de ler, de forma pessoal, dentro do site. É proibido copiar, reproduzir, distribuir, publicar, vender ou compartilhar o conteúdo, inclusive os capítulos pagos, e usar o conteúdo para treinar sistemas de inteligência artificial.</p>
+<h3>9. Uso adequado</h3><p>Você concorda em não tentar burlar o sistema de créditos, acessar capítulos sem pagar, invadir ou sobrecarregar o site, nem usar o site para fins ilegais. Contas que descumprirem estas regras poderão ser suspensas ou encerradas.</p>
+<h3>10. Disponibilidade</h3><p>A Autora busca manter o site funcionando, mas ele pode ficar indisponível por manutenção ou por falhas dos serviços que o sustentam, e não é possível garantir funcionamento sem interrupções. Na medida permitida pela lei, a Autora não responde por prejuízos decorrentes dessas indisponibilidades.</p>
+<h3>11. Mudanças nestes Termos</h3><p>Estes Termos podem ser atualizados. A versão em vigor é sempre a publicada aqui, com a data de atualização. Mudanças relevantes serão avisadas no site ou por e-mail.</p>
+<h3>12. Lei aplicável e contato</h3><p>Estes Termos seguem a legislação brasileira. Em caso de conflito, fica garantido ao consumidor o foro do seu domicílio. Dúvidas, pedidos e reclamações: minhabiblioteca800@gmail.com.</p></div>`;
+const PRIV=`<div class="sec legal"><h2>Política de privacidade</h2><p class="mute">Última atualização: 12 de dezembro de 2026</p>
+<p>Esta política explica como o site trata seus dados pessoais, em conformidade com a Lei Geral de Proteção de Dados (Lei nº 13.709/2018, LGPD).</p>
+<h3>1. Quem é responsável</h3><p>A responsável pelo tratamento dos dados é Cecília Gomes. Contato para qualquer assunto sobre seus dados: minhabiblioteca800@gmail.com.</p>
+<h3>2. Quais dados coletamos</h3>
+<ul><li><b>Dados da conta:</b> e-mail e senha. A senha é guardada de forma protegida (criptografada) e não é visível para a Autora.</li>
+<li><b>Dados de uso:</b> seu saldo de créditos, os capítulos que você desbloqueou e o histórico dos seus pagamentos (número do pagamento e quantidade de créditos comprados).</li>
+<li><b>Dados de pagamento:</b> o pagamento é feito no ambiente do Mercado Pago. O site não recebe nem guarda número de cartão, código de segurança nem chave Pix do pagador.</li></ul>
+<h3>3. Para que usamos</h3>
+<ul><li>Criar e manter sua conta e permitir seu acesso (execução do contrato).</li>
+<li>Controlar créditos, compras e capítulos desbloqueados, e confirmar pagamentos (execução do contrato).</li>
+<li>Enviar e-mails de confirmação de cadastro e de atendimento (execução do contrato).</li>
+<li>Proteger o site contra fraudes e abusos e cumprir obrigações legais e fiscais (legítimo interesse e obrigação legal).</li></ul>
+<p>Não vendemos seus dados e não usamos o site para publicidade de terceiros.</p>
+<h3>4. Com quem compartilhamos</h3><p>Usamos empresas que ajudam a manter o site funcionando, que tratam os dados apenas para isso:</p>
+<ul><li><b>Supabase:</b> banco de dados e login.</li><li><b>Mercado Pago:</b> processamento dos pagamentos, sob a política de privacidade dele.</li><li><b>GitHub:</b> hospedagem das páginas do site.</li></ul>
+<p>Alguns desses serviços podem armazenar dados em servidores fora do Brasil. Também podemos compartilhar dados quando a lei ou uma autoridade exigir.</p>
+<h3>5. Armazenamento no seu navegador</h3><p>O site guarda no seu navegador apenas as informações necessárias para manter você conectada. Não usamos cookies de publicidade nem ferramentas de rastreamento de terceiros.</p>
+<h3>6. Por quanto tempo guardamos</h3><p>Guardamos os dados da conta enquanto ela estiver ativa. Registros de pagamento podem ser mantidos pelo prazo exigido por lei para obrigações fiscais e para defesa em eventuais disputas. Depois disso, são apagados ou anonimizados.</p>
+<h3>7. Seus direitos</h3><p>Pela LGPD você pode pedir: confirmação de que tratamos seus dados, acesso a eles, correção de dados incorretos, anonimização ou eliminação de dados desnecessários, portabilidade, informação sobre com quem compartilhamos e a revogação de consentimento, quando for o caso. Para exercer qualquer direito, ou para excluir sua conta, escreva para minhabiblioteca800@gmail.com usando o e-mail da conta. Respondemos em prazo razoável. Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD).</p>
+<h3>8. Segurança</h3><p>Adotamos medidas técnicas razoáveis para proteger seus dados, como acesso restrito, conexão segura e senhas criptografadas. Nenhum sistema é totalmente imune a falhas, e em caso de incidente relevante avisaremos você e as autoridades, conforme a lei.</p>
+<h3>9. Crianças e adolescentes</h3><p>O site é destinado a maiores de 18 anos. Não coletamos dados de menores de forma intencional. Se identificarmos uma conta de menor sem autorização dos responsáveis, ela poderá ser encerrada.</p>
+<h3>10. Mudanças nesta política</h3><p>Esta política pode ser atualizada, e a versão em vigor é sempre a publicada aqui, com a data de atualização.</p></div>`;
+const VIEWS={
+  async termos(){return TERMOS},
+  async privacidade(){return PRIV},
+  async home(){
+    const {data}=await sb.from("books").select("*").order("created_at",{ascending:false});
+    return `<div class="sec"><h2>Livros de fantasia e romance para ler online</h2><p class="mute" style="margin-top:-4px">Histórias da autora Cecília Gomes, em capítulos. Leia os primeiros capítulos grátis e desbloqueie o restante com créditos.</p>${(data||[]).length?`<div class="grid">${data.map(b=>`<button class="gc" data-a="book:${b.id}" aria-label="${esc(b.title)}" title="${esc(b.title)}">${cover(b,1)}</button>`).join("")}</div>`:'<p class="mute">Os primeiros livros chegam em breve.</p>'}</div>`;
+  },
+  async book(){
+    const {b,chs}=await ctx(V.id);
+    return `<div class="sec"><div style="display:flex;gap:14px"><div style="flex:0 0 34%">${cover(b)}</div><div><h2 style="font-family:Literata,Georgia,serif">${esc(b.title)}</h2><div class="genre">${esc(b.genre)}${b.done?" · Completa":""}</div><p class="mute">${esc(b.blurb)}</p></div></div>${chs.length?`<button class="btn" data-a="read:${chs[0].id}:${b.id}">Começar a ler</button>`:""}</div>
+    <div class="sec"><h2>Capítulos</h2>${chs.map(c=>`<button class="row" data-a="read:${c.id}:${b.id}"><span>Capítulo ${c.n}: ${esc(c.title)}</span><span class="tag ${isOpen(b,c)?"":"lock"}">${c.n<=b.free?"Grátis":isOpen(b,c)?"Liberado":"🔒 "+b.cost+" cr."}</span></button>`).join("")||'<p class="mute">Capítulos em breve.</p>'}</div>`;
+  },
+  async read(){
+    const {b,chs}=await ctx(V.bid);const i=chs.findIndex(c=>c.id===V.id),c=chs[i];
+    if(!c)return '<p class="pad">Capítulo não encontrado.</p>';
+    const nav=`<div style="padding:8px 18px 0"><button class="btn ghost" data-a="book:${b.id}">Capítulos</button></div>`;
+    if(!isOpen(b,c)){
+      const need=!U?`<p>Entre na sua conta para desbloquear.</p><button class="btn" data-a="login">Entrar</button>`
+        :CR<b.cost?`<p>Este capítulo custa ${b.cost} crédito(s). Você tem ${CR}.</p><button class="btn" data-a="wallet">Comprar créditos</button>`
+        :`<p>Este capítulo custa ${b.cost} crédito(s). Você tem ${CR}.</p><button class="btn" data-a="unlock:${c.id}:${b.id}">Desbloquear por ${b.cost} crédito(s)</button>`;
+      return `<div class="sec"><h2>Capítulo ${c.n}: ${esc(c.title)}</h2>${need}</div>${nav}`;
+    }
+    const {data:t}=await sb.from("chapter_texts").select("body").eq("chapter_id",c.id).maybeSingle();
+    const next=chs[i+1];
+    return `${nav}<article><h2>Capítulo ${c.n}: ${esc(c.title)}</h2>${(t?.body||"").trim().split(/\n\s*\n/).map(fmtP).join("")}<div style="padding:16px 0 40px">${next?`<button class="btn" data-a="read:${next.id}:${b.id}">Próximo capítulo</button>`:'<p class="mute">Fim do que está publicado até agora.</p>'}</div></article>`;
+  },
+  async login(){return loginView()},
+  async wallet(){
+    if(!U)return loginView();
+    const {data}=await sb.from("packs").select("*").order("credits");
+    return `<div class="sec"><h2>Meus créditos</h2><div class="big">🪙 ${CR}</div><p class="mute">Depois de pagar, volte aqui. O saldo atualiza em instantes.</p><button class="btn ghost" data-a="reload">Atualizar saldo</button></div>
+    <div class="sec"><h2>Comprar créditos</h2>${(data||[]).map(p=>`<div class="pack"><div><strong>${p.credits} créditos</strong><div class="mute">${brl(p.price)}</div></div><button class="btn" data-a="buy:${p.id}">Comprar</button></div>`).join("")}<p class="mute">Pagamento por Pix ou cartão no Mercado Pago.</p></div>
+    <div class="sec"><p class="mute">${esc(U.email)}</p><button class="btn ghost" data-a="signout">Sair</button></div>`;
+  },
+  async authch(){
+    if(!AU)return '<p class="pad">Acesso restrito.</p>';
+    const {b,chs}=await ctx(V.id);
+    return `<div class="sec"><button class="btn ghost" data-a="author">Voltar</button><h2 style="margin-top:14px">${esc(b.title)}: capítulos</h2>${chs.map(c=>`<button class="row" data-a="editch:${c.id}:${b.id}"><span>Capítulo ${c.n}: ${esc(c.title)}</span><span class="tag">Editar</span></button>`).join("")||'<p class="mute">Nenhum capítulo ainda.</p>'}</div>`;
+  },
+  async editch(){
+    if(!AU)return '<p class="pad">Acesso restrito.</p>';
+    const {data:c}=await sb.from("chapters").select("*").eq("id",V.id).single();
+    const {data:t}=await sb.from("chapter_texts").select("body").eq("chapter_id",V.id).maybeSingle();
+    return `<div class="sec"><button class="btn ghost" data-a="authch:${V.bid}">Voltar</button><h2 style="margin-top:14px">Capítulo ${c.n}</h2>
+    <label>Título<input id="ec_t" value="${esc(c.title)}"></label><label>Texto<textarea id="ec_x" style="min-height:420px">${esc(t?.body)}</textarea></label>
+    <button class="btn" data-a="savech:${c.id}">Salvar capítulo</button><button class="btn ghost" data-a="delch:${c.id}:${V.bid}">Excluir capítulo</button></div>`;
+  },
+  async author(){
+    if(!AU)return '<p class="pad">Acesso restrito.</p>';
+    const {data:bs}=await sb.from("books").select("*").order("created_at",{ascending:false});
+    return `<div class="sec"><h2>Novo livro</h2>
+    <label>Título<input id="nb_t"></label><label>Gênero<input id="nb_g"></label><label>Sinopse<textarea id="nb_b" style="min-height:90px"></textarea></label>
+    <label>Capítulos grátis<input id="nb_f" type="number" min="0" value="2"></label><label>Créditos por capítulo bloqueado<input id="nb_c" type="number" min="1" value="1"></label>
+    <label>Link da capa (opcional)<input id="nb_cv"></label>
+    <button class="btn" data-a="newbook">Criar livro</button></div>
+    <div class="sec"><h2>Novo capítulo</h2><label>Livro<select id="nc_b">${(bs||[]).map(b=>`<option value="${b.id}">${esc(b.title)}</option>`).join("")}</select></label>
+    <label>Título do capítulo<input id="nc_t"></label><label>Texto (linha em branco separa parágrafos; *itálico*; --- divide cenas)<textarea id="nc_x"></textarea></label>
+    <button class="btn" data-a="newch">Publicar capítulo</button></div>
+    <div class="sec"><h2>Meus livros</h2>${(bs||[]).map(b=>`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><strong>${esc(b.title)}</strong>
+    <label>Título<input id="t_${b.id}" value="${esc(b.title)}"></label><label>Gênero<input id="g_${b.id}" value="${esc(b.genre)}"></label>
+    <label>Sinopse<textarea id="b_${b.id}" style="min-height:90px">${esc(b.blurb)}</textarea></label><label>Link da capa<input id="v_${b.id}" value="${esc(b.cover)}"></label>
+    <label>Ou envie a imagem da capa (JPG ou PNG, até 2 MB)<input id="img_${b.id}" type="file" accept="image/*"></label><button class="btn ghost" data-a="upcover:${b.id}">Enviar capa</button>
+    <label>Capítulos grátis<input id="f_${b.id}" type="number" min="0" value="${b.free}"></label><label>Créditos por capítulo<input id="c_${b.id}" type="number" min="1" value="${b.cost}"></label>
+    <label><input id="d_${b.id}" type="checkbox" style="width:auto" ${b.done?"checked":""}> História completa</label>
+    <button class="btn" data-a="savebook:${b.id}">Salvar livro</button><button class="btn ghost" data-a="authch:${b.id}">Capítulos (editar texto)</button><button class="btn ghost" data-a="delbook:${b.id}">Excluir livro</button></div>`).join("")}</div>`;
+  }
+};
+
+async function render(){
+  $("app").innerHTML=barra()+'<div id="v"><p class="mute pad">Carregando…</p></div><p class="mute" style="text-align:center;padding:10px 16px 30px"><button class="lnk" data-a="termos">Termos de uso</button> · <button class="lnk" data-a="privacidade">Política de privacidade</button><br>© 2026 Cecília Gomes</p>';
+  try{$("v").innerHTML=await VIEWS[V.t]()}catch(e){$("v").innerHTML='<p class="pad">Algo deu errado. Confira se os dados do Supabase estão certos no index.html.</p>'}
+  scrollTo(0,0);
+}
+const go=(v)=>{V=v;render()};
+
+document.addEventListener("click",async e=>{
+  const el=e.target.closest("[data-a]");if(!el)return;
+  const [a,x,y]=el.dataset.a.split(":");
+  if(a==="home")go({t:"home"});
+  else if(a==="termos")go({t:"termos"});
+  else if(a==="privacidade")go({t:"privacidade"});
+  else if(a==="login")go({t:"login"});
+  else if(a==="wallet")go({t:"wallet"});
+  else if(a==="author")go({t:"author"});
+  else if(a==="book")go({t:"book",id:x});
+  else if(a==="read")go({t:"read",id:x,bid:y});
+  else if(a==="reload")refresh();
+  else if(a==="signin"||a==="signup"){
+    const email=$("em").value.trim(),password=$("pw").value;
+    if(!email||password.length<6)return toast("Digite e-mail e senha de 6+ caracteres");
+    const r=a==="signin"?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});
+    if(r.error)return toast(r.error.message);
+    if(a==="signup"&&!r.data.session)return toast("Confirme o e-mail que enviamos e depois entre.");
+    V={t:"home"};refresh();
+  }
+  else if(a==="signout"){await sb.auth.signOut();V={t:"home"};refresh()}
+  else if(a==="unlock"){
+    const {error}=await sb.rpc("unlock_chapter",{p_chapter:x});
+    if(error)return toast(error.message.includes("sem_creditos")?"Créditos insuficientes":"Não foi possível desbloquear");
+    toast("Capítulo liberado");await refresh();
+  }
+  else if(a==="buy"){
+    toast("Abrindo o pagamento…");
+    const {data,error}=await sb.functions.invoke("super-endpoint",{body:{pack:x,site:location.origin+location.pathname}});
+    if(data?.url)location.href=data.url;
+    else{let msg=data?.detail||data?.error||"";if(!msg&&error?.context){try{const b=await error.context.json();msg=b.detail||b.error}catch(_){}}
+      toast("Erro no pagamento: "+String(msg||error?.message||"desconhecido").slice(0,220))}
+  }
+  else if(a==="newbook"){
+    const t=$("nb_t").value.trim();if(!t)return toast("Digite o título");
+    const {error}=await sb.from("books").insert({title:t,genre:$("nb_g").value.trim(),blurb:$("nb_b").value.trim(),free:+$("nb_f").value||0,cost:+$("nb_c").value||1,cover:$("nb_cv").value.trim()||null});
+    if(error)return toast(error.message);toast("Livro criado");render();
+  }
+  else if(a==="newch"){
+    const bid=$("nc_b").value,t=$("nc_t").value.trim(),body=$("nc_x").value.trim();
+    if(!bid||!t||!body)return toast("Preencha livro, título e texto");
+    const {data:last}=await sb.from("chapters").select("n").eq("book_id",bid).order("n",{ascending:false}).limit(1);
+    const n=(last?.[0]?.n||0)+1;
+    const {data:ch,error}=await sb.from("chapters").insert({book_id:bid,n,title:t}).select().single();
+    if(error)return toast(error.message);
+    const r=await sb.from("chapter_texts").insert({chapter_id:ch.id,body});
+    if(r.error){await sb.from("chapters").delete().eq("id",ch.id);return toast(r.error.message)}
+    $("nc_t").value="";$("nc_x").value="";toast("Capítulo "+n+" publicado");
+  }
+  else if(a==="savebook"){
+    const {error}=await sb.from("books").update({title:$("t_"+x).value.trim(),genre:$("g_"+x).value.trim(),blurb:$("b_"+x).value.trim(),cover:$("v_"+x).value.trim()||null,free:+$("f_"+x).value||0,cost:+$("c_"+x).value||1,done:$("d_"+x).checked}).eq("id",x);
+    toast(error?error.message:"Livro salvo");
+  }
+  else if(a==="upcover"){
+    const f=$("img_"+x).files[0];
+    if(!f)return toast("Escolha uma imagem primeiro");
+    if(f.size>2*1024*1024)return toast("Imagem grande demais (máximo 2 MB)");
+    const ext=((f.name.split(".").pop()||"jpg").toLowerCase().replace(/[^a-z0-9]/g,""))||"jpg";
+    const path=x+"-"+Date.now()+"."+ext;
+    toast("Enviando…");
+    const {error}=await sb.storage.from("capas").upload(path,f,{contentType:f.type||"image/jpeg",cacheControl:"3600"});
+    if(error)return toast("Erro ao enviar: "+error.message);
+    const {data}=sb.storage.from("capas").getPublicUrl(path);
+    const r=await sb.from("books").update({cover:data.publicUrl}).eq("id",x);
+    if(r.error)return toast(r.error.message);
+    toast("Capa atualizada");go({t:"author"});
+  }
+  else if(a==="authch")go({t:"authch",id:x});
+  else if(a==="editch")go({t:"editch",id:x,bid:y});
+  else if(a==="delbook"){el.textContent="Toque de novo para EXCLUIR o livro e todos os capítulos";el.dataset.a="delbookok:"+x}
+  else if(a==="delbookok"){const {error}=await sb.from("books").delete().eq("id",x);toast(error?error.message:"Livro excluído");if(!error)go({t:"author"})}
+  else if(a==="savech"){
+    const t=$("ec_t").value.trim(),body=$("ec_x").value.trim();if(!t||!body)return toast("Preencha título e texto");
+    let r=await sb.from("chapters").update({title:t}).eq("id",x);if(r.error)return toast(r.error.message);
+    r=await sb.from("chapter_texts").upsert({chapter_id:x,body});toast(r.error?r.error.message:"Capítulo salvo");
+  }
+  else if(a==="delch"){el.textContent="Toque de novo para EXCLUIR o capítulo";el.dataset.a="delchok:"+x+":"+y}
+  else if(a==="delchok"){
+    const {data:c}=await sb.from("chapters").select("n").eq("id",x).single();
+    const {error}=await sb.from("chapters").delete().eq("id",x);if(error)return toast(error.message);
+    const {data:rest}=await sb.from("chapters").select("id,n").eq("book_id",y).gt("n",c.n).order("n");
+    for(const r of rest||[])await sb.from("chapters").update({n:r.n-1}).eq("id",r.id);
+    toast("Capítulo excluído");go({t:"authch",id:y});
+  }
+});
+sb.auth.onAuthStateChange((ev)=>{if(ev==="SIGNED_IN"||ev==="SIGNED_OUT"){if(location.hash.includes("access_token"))history.replaceState(null,"",location.pathname+location.search);setTimeout(refresh,0)}});
+const hp=new URLSearchParams(location.hash.slice(1));if(hp.get("error_description"))setTimeout(()=>toast(hp.get("error_description")),600);
+if(new URLSearchParams(location.search).get("status")==="approved")toast("Pagamento aprovado! Confirmando seus créditos…");
+async function confirmReturn(){
+  const q=new URLSearchParams(location.search);const pid=q.get("payment_id")||q.get("collection_id");
+  if(!pid||(q.get("status")!=="approved"&&q.get("collection_status")!=="approved"))return;
+  history.replaceState(null,"",location.pathname);
+  if(!U){toast("Entre na sua conta para receber os créditos.");return}
+  const {data,error}=await sb.functions.invoke("super-endpoint",{body:{action:"confirm",payment_id:pid}});
+  if(data?.ok){toast(data.duplicate?"Créditos já confirmados.":"Créditos adicionados: +"+data.credits);await refresh()}
+  else toast("Confirmação: "+String(data?.error||error?.message||"erro")+" "+String(data?.detail||"").slice(0,160));
+}
+refresh().then(confirmReturn);
+</script>
+</body>
+</html>
